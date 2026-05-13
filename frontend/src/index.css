@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-app-base bg-aurora bg-cover font-body text-app-text antialiased;
+    background-color: #060816;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    @apply font-body;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-white/5 backdrop-blur-2xl shadow-glass;
+    contain: layout paint;
+    isolation: isolate;
+    transform: translateZ(0);
+  }
+
+  .glow-border {
+    @apply border border-app-glow/30 shadow-neon;
+    backface-visibility: hidden;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-app-glow via-cyan-100 to-app-pink bg-clip-text text-transparent;
+  }
+
+  .app-shell {
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(32, 211, 255, 0.14), transparent 24%),
+      radial-gradient(circle at 80% 10%, rgba(255, 79, 216, 0.16), transparent 22%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+  }
+
+  .theme-midnight body {
+    background-image:
+      radial-gradient(circle at 20% 18%, rgba(59, 130, 246, 0.16), transparent 26%),
+      radial-gradient(circle at 85% 12%, rgba(8, 145, 178, 0.14), transparent 24%),
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-color: #030712;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(32, 211, 255, 0.7), rgba(255, 79, 216, 0.6));
+    border-radius: 999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
